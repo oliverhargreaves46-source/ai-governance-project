@@ -1,3 +1,7 @@
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(file), '..')))
+
 import unittest
 from app.human_review import check_human_review
 
