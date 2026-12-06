@@ -7,15 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.10'
+
       - name: Check if required files exist
         run: |
-          if [ ! -f governance/risk-register.csv ]; then echo "Missing risk register"; exit 1; fi
-          if [ ! -f governance/ai-governance-policy.md ]; then echo "Missing policy"; exit 1; fi
+          test -f governance/risk-register.csv
+          test -f governance/ai-governance-policy.md
+
       - name: Run Tests
         run: |
+          export PYTHONPATH=$PYTHONPATH:$(pwd)
           python -m unittest discover tests/
