@@ -1,0 +1,6 @@
+Risk ID,Risk Description,Likelihood,Impact,Risk Level,Mitigation Strategy,Responsible Owner
+R-01,Prompt Injection (Malicious users manipulate AI prompts),Medium,High,High,Sanitize inputs and use system prompts,AI Engineer
+R-02,Sensitive Information Disclosure (AI leaks PII),High,High,High,Implement PII masking before sending to model,Data Privacy Officer
+R-03,Incorrect AI-generated Responses (Hallucinations),High,Medium,High,Add human review for critical tasks,Product Manager
+R-04,Lack of Human Oversight (AI makes financial decisions),Medium,High,High,Route sensitive requests to human review queue,Compliance Officer
+R-05,Unauthorized Data Access (AI accesses restricted DB),Low,High,Medium,Implement strict IAM roles and access controls,Security Engineer

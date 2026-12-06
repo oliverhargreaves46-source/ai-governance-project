@@ -1,0 +1,21 @@
+name: AI Governance Checks
+
+on: [push, pull_request]
+
+jobs:
+  governance-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - name: Check if required files exist
+        run: |
+          if [ ! -f governance/risk-register.csv ]; then echo "Missing risk register"; exit 1; fi
+          if [ ! -f governance/ai-governance-policy.md ]; then echo "Missing policy"; exit 1; fi
+      - name: Run Tests
+        run: |
+          python -m unittest discover tests/
