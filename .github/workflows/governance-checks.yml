@@ -21,5 +21,6 @@ jobs:
 
       - name: Run Tests
         run: |
-          export PYTHONPATH=$PYTHONPATH:$(pwd)
-          python -m unittest discover tests/
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+          python -m pytest tests/
